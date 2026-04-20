@@ -9,11 +9,11 @@
   "main": "index.js",
   "dependencies": {
     "@open-cells/core-plugin": "^1.2.2",
-    "@open-wc/dedupe-mixin": "^1.4.0"
+    "@open-wc/dedupe-mixin": "^2.0.1"
   },
   "devDependencies": {
-    "lit-element": "^2.0.0",
-    "@open-wc/testing": "^3.0.0",
+    "lit-element": "^4.2.2",
+    "@open-wc/testing": "^4.0.0",
     "sinon": "^21.0.1"
   },
   "publishConfig": {
