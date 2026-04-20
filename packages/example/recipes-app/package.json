@@ -16,7 +16,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@material/web": "^1.2.0",
+    "@material/web": "^2.4.1",
     "@open-cells/core": "^1.1.2",
     "@open-cells/element-controller": "^1.0.4",
     "@open-cells/page-controller": "^1.0.4",
@@ -26,9 +26,9 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.45.0",
-    "@types/node": "^20.14.5",
-    "playwright": "^1.0.0",
-    "typescript": "^5.3.3",
-    "vite": "^7.3.1"
+    "@types/node": "^25.6.0",
+    "playwright": "^1.55.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.9"
   }
 }

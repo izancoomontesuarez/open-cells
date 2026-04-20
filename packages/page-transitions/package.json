@@ -16,7 +16,7 @@
   ],
   "dependencies": {
     "lit": "^3.0.0",
-    "@open-wc/dedupe-mixin": "^1.4.0"
+    "@open-wc/dedupe-mixin": "^2.0.1"
   },
   "publishConfig": {
     "access": "public"
