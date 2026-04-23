@@ -15,7 +15,7 @@
     "*.js"
   ],
   "dependencies": {
-    "lit": "^3.0.0",
+    "lit": "^3.3.2",
     "@open-wc/dedupe-mixin": "^1.4.0"
   },
   "publishConfig": {
