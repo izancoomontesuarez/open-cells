@@ -42,7 +42,7 @@ const PageMixinImpl = base => {
     static getPagePrivateChannel(tagName) {
       return `${this.BRIDGE_PAGE_PRIVATE_CHANNEL_PREFIX}${tagName
         .toLowerCase()
-        .replace('-page', '')}`;
+        .replace(/-page$/, '')}`;
     }
 
     connectedCallback() {

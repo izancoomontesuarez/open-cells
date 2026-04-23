@@ -437,17 +437,23 @@ export class Router {
     /** @type {{ [key: string]: string }} */
     const params = {};
     if (queryStr) {
-      // Split into key/value pairs
       const queries = queryStr.split('&');
-      if (queries) {
-        // Convert the array of strings into an object
-        let key,
-          value,
-          i,
-          len = queries.length;
-        for (i = 0; i < len; i++) {
-          [key, value] = queries[i].split('=');
-          params[key] = decodeURIComponent(value);
+      for (let i = 0, len = queries.length; i < len; i++) {
+        if (!queries[i]) continue;
+        const eqIndex = queries[i].indexOf('=');
+        let rawKey;
+        let rawValue;
+        if (eqIndex === -1) {
+          rawKey = queries[i];
+          rawValue = '';
+        } else {
+          rawKey = queries[i].slice(0, eqIndex);
+          rawValue = queries[i].slice(eqIndex + 1);
+        }
+        try {
+          params[decodeURIComponent(rawKey)] = decodeURIComponent(rawValue);
+        } catch (_err) {
+          params[rawKey] = rawValue;
         }
       }
     }
@@ -464,8 +470,6 @@ export class Router {
 
     // We check if 404 route have a pattern...
     if (route404 && route404.patterns.length === 1) {
-      const routeWithSamePattern = this.getRouteWithPattern(route404.patterns[0]);
-
       route404.redirectPage = route404.name;
       route404.isAccessible = true;
     }
@@ -751,7 +755,7 @@ export class Router {
       return;
     }
 
-    if (skipHistory !== undefined) {
+    if (skipHistory) {
       const newNav = this.newNavigation(name);
       const reverseNav = this.reverseNavigation(newNav);
       reverseNav.skipHistory = skipHistory;

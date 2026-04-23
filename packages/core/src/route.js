@@ -136,13 +136,21 @@ export class Route {
     let parts;
     let path = this.patterns[0];
     while ((parts = Route.PARAM.exec(this.patterns[0])) !== null) {
-      path = path.replace(parts[0], '' + params[parts[1]]);
-      this.params[parts[1]] = params[parts[1]];
+      const value = params[parts[1]];
+      if (value === undefined || value === null) {
+        throw new Error(
+          `Missing value for route parameter "${parts[1]}" when resolving "${this.name}".`,
+        );
+      }
+      path = path.replace(parts[0], encodeURIComponent(String(value)));
+      this.params[parts[1]] = value;
     }
     const queryParams = [];
     for (let param in params) {
       if (!this.params.hasOwnProperty(param)) {
-        queryParams.push(param + '=' + encodeURIComponent(params[param]));
+        queryParams.push(
+          encodeURIComponent(param) + '=' + encodeURIComponent(params[param]),
+        );
       }
     }
     if (queryParams.length) {
@@ -232,7 +240,11 @@ export class Route {
    * @returns {boolean} - True if the value is a number, false otherwise.
    */
   _isNumber(value) {
-    return parseInt(value) + '' === value || parseFloat(value) + '' === value;
+    if (typeof value !== 'string' || value.length === 0) {
+      return false;
+    }
+    const asNumber = Number(value);
+    return Number.isFinite(asNumber) && String(asNumber) === value;
   }
 
   /**

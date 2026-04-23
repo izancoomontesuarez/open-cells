@@ -223,7 +223,7 @@ export class NavigationStack {
       let currentRoute = null;
       do {
         currentRoute = this.navStack.pop();
-      } while (currentRoute && currentRoute.page != targetPage);
+      } while (currentRoute && currentRoute.page !== targetPage);
     }
   }
 }

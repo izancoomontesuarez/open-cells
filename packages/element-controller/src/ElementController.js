@@ -43,7 +43,7 @@ export class ElementController {
   }
 
   _mergeBounds(inbounds = {}, outbounds = {}) {
-    const inout = [];
+    const inout = {};
     Object.keys(inbounds).forEach(key => {
       const { channel: input, skipUpdate, action } = inbounds[key];
       inout[key] = { input, skipUpdate, action };
@@ -83,7 +83,9 @@ export class ElementController {
       };
     }
 
-    this.subscriptions.push({ channel: inChannelName, action: internalSubscriberAction });
+    if (inChannelName) {
+      this.subscriptions.push({ channel: inChannelName, action: internalSubscriberAction });
+    }
     if (outChannelName) {
       Object.defineProperties(this.host, {
         [propertyName]: {

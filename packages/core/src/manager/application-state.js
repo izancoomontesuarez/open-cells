@@ -52,12 +52,10 @@ export class ApplicationStateManager {
    * @param {any} value - The value to be saved.
    */
   saveAppState(channelName, value) {
-    const state = this.storage.getItem(CONFIG_STORAGE_KEY);
+    const state = this.storage.getItem(CONFIG_STORAGE_KEY) || {};
 
-    if (state) {
-      state[channelName] = value;
-      this.storage.setItem(CONFIG_STORAGE_KEY, state);
-    }
+    state[channelName] = value;
+    this.storage.setItem(CONFIG_STORAGE_KEY, state);
   }
 
   /** Loads the application state from storage and publishes it to the corresponding channels. */

@@ -56,6 +56,17 @@ describe('Channel', () => {
     channel.clean();
     expect(channel.buffer).to.be.empty;
   });
+
+  it('should keep accepting values after unsubscribe (channel stays open)', () => {
+    channel.unsubscribe();
+    expect(channel.isStopped).to.be.false;
+    expect(channel.closed).to.be.false;
+    const received = [];
+    channel.subscribe(value => received.push(value));
+    channel.next({ foo: 'bar' });
+    expect(received.length).to.equal(1);
+    expect(received[0].foo).to.equal('bar');
+  });
 });
 
 describe('generateUUID', () => {

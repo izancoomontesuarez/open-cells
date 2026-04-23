@@ -29,6 +29,7 @@ export type BridgeAPI = {
   updateSubroute: Function;
   getCurrentRoute: Function;
   navigate: Function;
+  backStep: Function;
   updateApplicationConfig: Function;
   updateInterceptorContext: Function;
   resetInterceptorContext: Function;

@@ -8,7 +8,8 @@
     "target": "ESNext",
     "lib": ["ESNext", "DOM"],
     "esModuleInterop": true,
-    "strictPropertyInitialization": false
+    "strictPropertyInitialization": false,
+    "skipLibCheck": true
   },
   "include": [
     "src/*.js",
