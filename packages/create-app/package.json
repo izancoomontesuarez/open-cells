@@ -25,9 +25,9 @@
   ],
   "dependencies": {
     "@open-wc/create": "^0.37.95",
-    "chalk": "^4.1.0",
-    "command-line-args": "^5.1.1",
-    "glob": "^10.3.10",
+    "chalk": "^5.6.2",
+    "command-line-args": "^6.0.2",
+    "glob": "^13.0.6",
     "prompts": "^2.4.1",
     "semver": "^7.3.5"
   },
