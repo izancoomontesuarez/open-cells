@@ -17,7 +17,7 @@
 /** @typedef {import('../../types').Dictionary} Dictionary */
 
 /** Represents an in-memory storage. */
-class InMemmoryStorage {
+class InMemoryStorage {
   /**
    * The dictionary object that stores the key-value pairs.
    *
@@ -32,7 +32,9 @@ class InMemmoryStorage {
    * @returns {any} The value associated with the key, or null if the key does not exist.
    */
   getItem(key) {
-    return this.dictionary[key] || null;
+    return Object.prototype.hasOwnProperty.call(this.dictionary, key)
+      ? this.dictionary[key]
+      : null;
   }
 
   /**
@@ -78,9 +80,9 @@ export class CellsStorage {
   /**
    * The internal storage used when persistent storage is not available.
    *
-   * @type {InMemmoryStorage}
+   * @type {InMemoryStorage}
    */
-  internalStorage = new InMemmoryStorage();
+  internalStorage = new InMemoryStorage();
 
   /**
    * Creates an instance of CellsStorage.
@@ -90,25 +92,39 @@ export class CellsStorage {
   constructor(options) {
     Object.assign(this, options);
 
+    /** @type {Storage | InMemoryStorage} */
+    this._storage = this._detectStorage();
+
     if (this.persistent) {
       this.clear();
     }
   }
 
   /**
+   * Detects and returns the appropriate storage backend, probing once.
+   *
+   * @private
+   * @returns {Storage | InMemoryStorage}
+   */
+  _detectStorage() {
+    try {
+      const candidate = this.persistent ? window.localStorage : window.sessionStorage;
+      const probeKey = '__cells_storage_probe__';
+      candidate.setItem(probeKey, '1');
+      candidate.removeItem(probeKey);
+      return candidate;
+    } catch (_error) {
+      return this.internalStorage;
+    }
+  }
+
+  /**
    * Gets the storage object.
    *
-   * @type {Storage | InMemmoryStorage}
+   * @type {Storage | InMemoryStorage}
    */
   get storage() {
-    let store;
-    try {
-      store = this.persistent ? window.localStorage : window.sessionStorage;
-      store.setItem('_$_', JSON.stringify({}));
-    } catch (error) {
-      store = this.internalStorage;
-    }
-    return store;
+    return this._storage;
   }
 
   /**

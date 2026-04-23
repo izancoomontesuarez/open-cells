@@ -545,6 +545,7 @@ export class Bridge {
         getCurrentRoute: () => this.getCurrentRoute(),
         navigate: (/** @type {string} */ page, /** @type {QueryParams} */ params) =>
           this.navigate(page, params),
+        backStep: () => this.backStep(),
         updateApplicationConfig: (
           /** @type {any} */ config,
           /** @type {{ sessionStorage: boolean }} */ options,
@@ -1085,8 +1086,9 @@ export class Bridge {
    * @param {QueryParams} params - The parameters to bind to the node.
    */
   _handleParams(node, params) {
-    if (node['params']) {
-      node['params'] = Object.keys(params).length > 0 ? params : {};
+    if ('params' in node) {
+      const nextParams = params && Object.keys(params).length > 0 ? params : {};
+      node['params'] = nextParams;
     }
   }
 
@@ -1240,6 +1242,11 @@ export class Bridge {
     const routesObject = {};
     routesArray.forEach((/** @type {RouteDefinition} */ route) => {
       const { name, path, action, notFound, component } = route;
+      if (routesObject[name]) {
+        console.warn(
+          `[open-cells] Duplicate route name "${name}"; later definition overrides earlier one.`,
+        );
+      }
       routesObject[name] = { path, action, notFound: Boolean(notFound), component };
     });
     return routesObject;

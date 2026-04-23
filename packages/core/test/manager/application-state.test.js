@@ -50,10 +50,13 @@ describe('ApplicationStateManager', () => {
     expect(storageStub.setItem.calledWith('state', state)).to.be.true;
   });
 
-  it('should not save the application state if it does not exist', () => {
+  it('should initialize and save the application state when none exists', () => {
     storageStub.getItem.returns(null);
     applicationStateManager.saveAppState('testChannel', 'testValue');
-    expect(storageStub.setItem.called).to.be.false;
+    expect(storageStub.setItem.calledOnce).to.be.true;
+    const [key, state] = storageStub.setItem.firstCall.args;
+    expect(key).to.equal('state');
+    expect(state).to.deep.equal({ testChannel: 'testValue' });
   });
 
   it('should load the application state and publish it to the corresponding channels', () => {

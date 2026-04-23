@@ -322,7 +322,6 @@ export class BridgeChannelManager {
       // let chnl = this.componentConnector.manager.get(chnlName);
       let chnl = this.componentConnector.getChannel(chnlName);
       chnl.clean();
-      chnl.unsubscribe();
     });
 
     this.componentConnector.unregisterComponent(mainNode, cleanPrivateChannels);

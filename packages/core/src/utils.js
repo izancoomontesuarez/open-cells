@@ -38,7 +38,7 @@ export const dasherize = str =>
  * @returns {string} - The camelized string.
  */
 export const camelize = str =>
-  str.trim().replace(/(-|_|\s)+(.)?/g, (mathc, sep, c) => (c ? c.toUpperCase() : ''));
+  str.trim().replace(/(-|_|\s)+(.)?/g, (_match, _sep, c) => (c ? c.toUpperCase() : ''));
 
 /**
  * Checks if an object is a plain object.

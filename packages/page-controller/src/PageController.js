@@ -22,7 +22,9 @@ export class PageController extends ElementController {
   }
 
   static getPagePrivateChannel(tagName) {
-    return `${PageController.BRIDGE_PAGE_PRIVATE_CHANNEL_PREFIX}${tagName.toLowerCase().replace('-page', '')}`;
+    return `${PageController.BRIDGE_PAGE_PRIVATE_CHANNEL_PREFIX}${tagName
+      .toLowerCase()
+      .replace(/-page$/, '')}`;
   }
 
   // Declare properties

@@ -105,7 +105,7 @@ export class CorePlugin {
   }
 
   addCellsCoreToPrototype(element) {
-    _plugCellsCoreToPrototype(element, false);
+    this._plugCellsCoreToPrototype(element, false);
   }
 }
 

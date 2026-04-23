@@ -95,7 +95,10 @@ export class Channel extends ReplaySubject {
   unsubscribe() {
     super.unsubscribe();
     this.closed = false;
-    this.stoped = false;
+    this.isStopped = false;
+    this.observers = [];
+    // @ts-ignore - reset private rxjs field so new subscriptions are delivered
+    this.currentObservers = null;
   }
 
   /** 

@@ -111,7 +111,7 @@ export class ElementAdapter {
   dispatchActionProperty(evt, target, property) {
     const data = this._parseActionInEvent(evt, property, target);
 
-    if (!attributeWhiteList.includes(property) && target[property]) {
+    if (!attributeWhiteList.includes(property) && property in target) {
       target[property] = data.value;
     } else {
       setAttribute(target, property, data.value);
